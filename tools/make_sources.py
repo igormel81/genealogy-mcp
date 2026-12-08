@@ -696,6 +696,16 @@ add("georgia_archives", "National Archives of Georgia", "https://archive.gov.ge"
     "Метрические книги православных, армянских, католических и лютеранских церквей Грузии, документы Тифлисской губернии.",
     "Request by church and year; German colonies of the Caucasus are in the Lutheran registers.",
     "Запрос по церкви и году; немецкие колонии Кавказа — в лютеранских книгах.")
+add("armenia_archives", "National Archives of Armenia — services", "https://armarchive.am/services/", "AM", None, "catalogs church vital", "request",
+    "The national archive describes its genealogy and archival reference services in Armenian.",
+    "Национальный архив Армении описывает генеалогические услуги и выдачу архивных справок на армянском языке.",
+    "Identify the historical district, settlement, parish and approximate date. Check the service terms and ask which inventory covers the parish. The services page has no public name index.",
+    "Установите исторический уезд, селение, приход и примерный год. Сверьте условия услуги и уточните, в какой описи искать приход. На странице услуг нет именного указателя.")
+add("azerbaijan_archives", "National Archive Department of Azerbaijan", "https://milliarxiv.gov.az/az", "AZ", None, "catalogs", "mixed",
+    "Official Azerbaijani directory of state archives and electronic archive services.",
+    "Официальный портал Национального архивного управления Азербайджана со сведениями о государственных архивах и электронных услугах.",
+    "Start under Elektron arxiv sistemi. Identify the custodian for the place and period, then record the fond, inventory and file. Check image availability per file.",
+    "Откройте раздел «Elektron arxiv sistemi». Уточните архив по месту и периоду, выпишите фонд, опись и дело. Доступ к изображениям проверяйте для конкретного дела.")
 add("kazakhstan_archives", "Central State Archive of Kazakhstan", "https://www.cga.kz", "KZ", (1700, 1991), "church vital catalogs deportation", "request",
     "Central State Archive in Almaty: records of imperial and Soviet Kazakhstan, including documents from the early 18th century.",
     "Центральный государственный архив в Алматы: документы дореволюционного и советского Казахстана, в том числе с начала XVIII века.",
@@ -865,7 +875,8 @@ add('pubmed', 'PubMed — biomedical bibliography', 'https://pubmed.ncbi.nlm.nih
     'Biomedical bibliographic search, useful for historical physicians and authors; full texts are not always included.',
     'Библиографический поиск медицинских публикаций, полезный для исторических врачей и авторов; полные тексты есть не всегда.',
     'Disambiguate authors by dates, institution and coauthors. A namesake publication does not establish kinship.',
-    'Различайте авторов по датам, учреждению и соавторам. Публикация однофамильца не устанавливает родство.')
+    'Различайте авторов по датам, учреждению и соавторам. Публикация однофамильца не устанавливает родство.',
+    search='https://pubmed.ncbi.nlm.nih.gov/?term={q}')
 add('cyberleninka', 'CyberLeninka — open scholarly articles', 'https://cyberleninka.ru', 'RU', None, 'books places', 'free',
     'Open-access scholarly articles, including local history and historical research.',
     'Научные статьи открытого доступа, в том числе по краеведению и истории.',

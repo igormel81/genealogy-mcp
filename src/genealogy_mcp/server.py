@@ -98,7 +98,7 @@ def find_sources(
     lang: Lang = "en",
     limit: int = 25,
 ) -> dict[str, Any]:
-    """Find genealogy databases and archives for a country (or region), period and kind of records — 185 sources across
+    """Find genealogy databases and archives for a country (or region), period and kind of records — 187 sources across
     Russia and the former USSR, the Caucasus and Central Asia, Eastern, Western and Northern Europe, Germany, the British
     Isles, the Americas, Australia and New Zealand,
     each with what it holds and how to search it well."""
@@ -533,11 +533,11 @@ def draft_archive_request(
 @server.tool(annotations=RO)
 def record_guide(
     topic: Annotated[str, Field(description="One of: " + ", ".join(guides.GUIDES))] = "",
-    lang: Annotated[Literal["en", "ru", "uk", "es", "pt", "pl", "de"], Field(description="en, ru and uk: every guide; es, pt, pl, de: the guides most used in those countries (others fall back to English)")] = "en",
+    lang: Annotated[Literal["en", "ru", "uk", "es", "pt", "pl", "de", "be"], Field(description="en, ru and uk: every guide; be: parish registers and revision lists; es, pt, pl, de: the guides most used in those countries (others fall back to English)")] = "en",
 ) -> str:
     """How to read and find a kind of record: parish registers, confession lists, revision lists, household books,
     WWI and WWII records, repression files, passenger lists, censuses, European civil registration, Latin America,
-    evaluating evidence — in English, Russian, Ukrainian, and partly Spanish, Portuguese, Polish, German. Without a
+    evaluating evidence — in English, Russian, Ukrainian, and partly Spanish, Portuguese, Polish, German and Belarusian. Without a
     topic — the list."""
     text = guides.guide(topic, lang)
     if text:
@@ -746,7 +746,7 @@ def res_record(topic: str) -> str:
 
 
 @server.resource("genealogy://records/{lang}/{topic}", mime_type="text/markdown",
-                 description="How to read a kind of record, in en, ru, uk, es, pt, pl or de")
+                 description="How to read a kind of record, in en, ru, uk, es, pt, pl, de or be")
 def res_record_lang(lang: str, topic: str) -> str:
     return guides.guide(topic, lang) or "Unknown topic. Topics: " + ", ".join(guides.GUIDES)
 
