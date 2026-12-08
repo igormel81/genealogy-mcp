@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- Trace recorded ancestors or descendants with `project_relatives` in a GEDCOM file, named project or gene-archive site. Results give the generation, preceding person and family ID for each step and flag truncation. Cycles and repeated ancestors produce no duplicates.
+- Calendar conversion validates dates in the source calendar across numeric and written formats. Julian 29 February 1900 converts to Gregorian 13 March. Explicit Julian-to-Julian and Gregorian-to-Gregorian requests preserve the date.
+
 ## 0.7.1
 
 - Catalogue: 8 new sources — Tver archives portal (GATO, paid image access), Krasnoyarsk archive remote access,

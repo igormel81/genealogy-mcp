@@ -244,6 +244,7 @@ or documents supplied by the user. Gallica page search and event evidence are de
 | `audit_tree` | Impossible facts, duplicates and gaps in a GEDCOM or `family_tree.json` |
 | `project_view`, `project_save`, `project_log`, `project_transfer` | The research project between conversations: people, families, sources, leads, the search log, GEDCOM import/export — or a gene-archive site folder, written through its checks and logs, or your own `.ged` file, changed in place |
 | `search_book_pages` | OCR excerpts within a Gallica book, scan sequence numbers and stable page links |
+| `project_relatives` | Trace ancestors or descendants by person ID, with generation and family ID for each step |
 | `project_evidence` | Event-by-event citation coverage, broken references and missing locators, prioritized by generation |
 | `project_policy` | Policy for this project: active-question limit, archive drafts, living-person research and owner tasks |
 | `project_coverage` | What has been read: parish → year → part → film and frames → complete / partial up to No. … / not found; what is still unread for these villages and years |

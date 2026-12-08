@@ -34,15 +34,18 @@ def _month(word):
     return None
 
 
-def _valid(y, mo=1, d=1):
+def _valid(y, mo=1, d=1, julian=False):
     try:
-        datetime.date(int(y), int(mo), int(d))
+        y, mo, d = int(y), int(mo), int(d)
+        if julian and (mo, d) == (2, 29):
+            return y > 0 and y % 4 == 0
+        datetime.date(y, mo, d)
         return True
     except ValueError:
         return False
 
 
-def _simple(text):
+def _simple(text, julian=False):
     """One date without qualifiers → ISO ('1899-10-09', '1899-10', '1899') or GEDCOM ('9 OCT 1899'), or None."""
     t = text.strip().rstrip(".").strip()
     t = re.sub(r"\s*(г|года?|г\.|r\.|roku|año|ano|jahr)\.?$", "", t, flags=re.I).strip()
@@ -51,21 +54,21 @@ def _simple(text):
         return t
     m = re.fullmatch(r"(\d{4})-(\d{1,2})(?:-(\d{1,2}))?", t)
     if m:
-        return (f"{m[1]}-{int(m[2]):02d}" + (f"-{int(m[3]):02d}" if m[3] else "")) if _valid(m[1], m[2], m[3] or 1) else None
+        return (f"{m[1]}-{int(m[2]):02d}" + (f"-{int(m[3]):02d}" if m[3] else "")) if _valid(m[1], m[2], m[3] or 1, julian=julian) else None
     m = re.fullmatch(r"(\d{1,2})[./-](\d{1,2})[./-](\d{4})", t)
     if m:
-        return f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}" if _valid(m[3], m[2], m[1]) else None
+        return f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}" if _valid(m[3], m[2], m[1], julian=julian) else None
     m = re.fullmatch(r"(\d{1,2})[./-](\d{4})", t)
     if m:
         return f"{m[2]}-{int(m[1]):02d}" if _valid(m[2], m[1]) else None
     m = re.fullmatch(r"(?:(\d{1,2})\.?\s+)?([^\d\s]+)\.?,?\s+(\d{3,4})", t)
     if m and _month(m[2]) is not None:
         mon = _month(m[2])
-        if m[1] and not _valid(m[3], mon + 1, m[1]):
+        if m[1] and not _valid(m[3], mon + 1, m[1], julian=julian):
             return None
         return (f"{int(m[1])} " if m[1] else "") + GED_MONTHS[mon] + " " + m[3]
     m = re.fullmatch(r"([^\d\s]+)\s+(\d{1,2}),?\s+(\d{4})", t)   # October 9, 1899
-    if m and _month(m[1]) is not None and _valid(m[3], _month(m[1]) + 1, m[2]):
+    if m and _month(m[1]) is not None and _valid(m[3], _month(m[1]) + 1, m[2], julian=julian):
         return f"{int(m[2])} {GED_MONTHS[_month(m[1])]} {m[3]}"
     return None
 
@@ -132,31 +135,30 @@ def _from_jdn(j, julian):
     return year, month, day
 
 
-def _ymd(date):
-    m = re.fullmatch(r"\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*", str(date))
-    if not m:
-        iso = _simple(str(date))
-        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
-        if not m and iso and re.fullmatch(r"\d{1,2} [A-Z]{3} \d{4}", iso):
-            d, mon, y = iso.split()
-            return int(y), GED_MONTHS.index(mon) + 1, int(d)
-    if not m:
-        raise ValueError(f"need a full date (day, month, year): {date!r}")
-    y, mo, d = map(int, m.groups())
-    return y, mo, d
+def _ymd(date, julian=False):
+    parsed = _simple(str(date), julian=julian) or ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", parsed):
+        return tuple(map(int, parsed.split("-")))
+    if re.fullmatch(r"\d{1,2} [A-Z]{3} \d{4}", parsed):
+        day, month, year = parsed.split()
+        return int(year), GED_MONTHS.index(month) + 1, int(day)
+    raise ValueError(f"need a valid full {'Julian' if julian else 'Gregorian'} date: {date!r}")
 
 
-def convert_calendar(date, to="gregorian"):
-    """Julian ('old style') ↔ Gregorian ('new style'). Russia switched in 1918 (1 Feb O.S. became 14 Feb),
-    Romania and Bulgaria in 1919/1916, Greece in 1923; Catholic Europe and Latin America in 1582–1587."""
-    y, m, d = _ymd(date)
-    if to.lower().startswith(("g", "н", "new")):
-        y2, m2, d2 = _from_jdn(_jdn_jul(y, m, d), julian=False)
-    else:
-        y2, m2, d2 = _from_jdn(_jdn_greg(y, m, d), julian=True)
-    diff = abs(_jdn_greg(y, m, d) - _jdn_jul(y, m, d))
-    return {"input": f"{y:04d}-{m:02d}-{d:02d}", "result": f"{y2:04d}-{m2:02d}-{d2:02d}", "to": "gregorian" if to.lower().startswith(("g", "н", "new")) else "julian",
-            "difference_days": diff}
+def convert_calendar(date, to="gregorian", from_calendar="auto"):
+    """Convert a civil date after validating it in its recorded calendar."""
+    target = "gregorian" if to.lower().startswith(("g", "н", "new")) else "julian"
+    source = from_calendar
+    if source == "auto":
+        source = "julian" if target == "gregorian" else "gregorian"
+    y, m, d = _ymd(date, julian=source == "julian")
+    original = f"{y:04d}-{m:02d}-{d:02d}"
+    if source == target:
+        return {"input": original, "result": original, "to": target, "difference_days": 0}
+    day_number = _jdn_jul(y, m, d) if source == "julian" else _jdn_greg(y, m, d)
+    y2, m2, d2 = _from_jdn(day_number, julian=target == "julian")
+    return {"input": original, "result": f"{y2:04d}-{m2:02d}-{d2:02d}", "to": target,
+            "difference_days": abs(_jdn_greg(y, m, d) - _jdn_jul(y, m, d))}
 
 
 def birth_year_from_age(age, on_date):

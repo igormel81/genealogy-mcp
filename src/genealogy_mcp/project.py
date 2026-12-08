@@ -238,6 +238,40 @@ def save(name, data):
     return p
 
 
+def relatives(data, person_id, direction, generations, limit):
+    """Breadth-first traversal over recorded family membership, including adoption."""
+    from collections import defaultdict, deque
+
+    people = {person["id"]: person for person in data.get("people", [])}
+    if person_id not in people:
+        raise ValueError(f"no such person: {person_id}")
+    links = defaultdict(list)
+    upward = direction == "ancestors"
+    for family in data.get("families", []):
+        parents = family.get("partners") or []
+        children = family.get("children") or []
+        for member in children if upward else parents:
+            links[member].append((family["id"], parents if upward else children))
+    seen = {person_id}
+    queue = deque([(person_id, 0)])
+    items = []
+    while queue:
+        current, depth = queue.popleft()
+        if depth >= generations:
+            continue
+        for family_id, neighbors in links[current]:
+            for relative in neighbors:
+                if relative in seen or relative not in people:
+                    continue
+                if len(items) == limit:
+                    return {"items": items, "truncated": True}
+                seen.add(relative)
+                items.append({"id": relative, "name": people[relative].get("display_name"),
+                              "generation": depth + 1, "via_person_id": current, "family_id": family_id})
+                queue.append((relative, depth + 1))
+    return {"items": items, "truncated": False}
+
+
 def list_projects():
     h = home()
     local = sorted(p.stem for p in h.glob("*.json")) if h.is_dir() else []

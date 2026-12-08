@@ -368,14 +368,14 @@ def convert_calendar(
             r["result"] = r["gregorian"]
             return r
         if to in ("hebrew", "republican"):
-            y, m, d = dates._ymd(text)
+            y, m, d = dates._ymd(text, julian=src == "julian")
             if src == "julian":
                 y, m, d = calendars.julian_to_gregorian(y, m, d)
             iso = f"{y:04d}-{m:02d}-{d:02d}"
             r = calendars.gregorian_to_hebrew(iso) if to == "hebrew" else calendars.gregorian_to_republican(iso)
             r["result"] = r[to]
             return r
-        return dates.convert_calendar(text, to)
+        return dates.convert_calendar(text, to, src)
     except (ValueError, AttributeError) as e:
         return {"error": str(e)}
 
@@ -610,6 +610,16 @@ Pass "id" to update an existing record (a field set to null is removed).""")],
     else in the file stays as it was), a copy is kept, and gedcom_changes shows the lines. Ask the user before writing
     into their archive or tree."""
     return _safe(proj.upsert, project, kind, record, reason, source_ids, delete, dry_run)
+
+
+@server.tool(annotations=RO)
+def project_relatives(project: str, person_id: str, direction: Literal["ancestors", "descendants"],
+                      generations: Annotated[int, Field(ge=1, le=10)] = 4,
+                      limit: Annotated[int, Field(ge=1, le=1000)] = 100) -> dict[str, Any]:
+    """Trace recorded parent/child family links from a person, nearest generation first.
+    Each person appears once with one shortest route via a person and family ID. Recorded
+    family membership can include adoption and does not establish biological descent."""
+    return _safe(lambda: proj.relatives(proj.load(project), person_id, direction, generations, limit))
 
 
 @server.tool(annotations=RO)
