@@ -2848,6 +2848,50 @@
   "how_ru": "Запрос по церкви и году; немецкие колонии Кавказа — в лютеранских книгах."
  },
  {
+  "id": "armenia_archives",
+  "name": "National Archives of Armenia — services",
+  "url": "https://armarchive.am/services/",
+  "countries": [
+   "AM"
+  ],
+  "years": [
+   0,
+   9999
+  ],
+  "coverage_known": false,
+  "records": [
+   "catalogs",
+   "church",
+   "vital"
+  ],
+  "access": "request",
+  "about": "The national archive describes its genealogy and archival reference services in Armenian.",
+  "about_ru": "Национальный архив Армении описывает генеалогические услуги и выдачу архивных справок на армянском языке.",
+  "how": "Identify the historical district, settlement, parish and approximate date. Check the service terms and ask which inventory covers the parish. The services page has no public name index.",
+  "how_ru": "Установите исторический уезд, селение, приход и примерный год. Сверьте условия услуги и уточните, в какой описи искать приход. На странице услуг нет именного указателя."
+ },
+ {
+  "id": "azerbaijan_archives",
+  "name": "National Archive Department of Azerbaijan",
+  "url": "https://milliarxiv.gov.az/az",
+  "countries": [
+   "AZ"
+  ],
+  "years": [
+   0,
+   9999
+  ],
+  "coverage_known": false,
+  "records": [
+   "catalogs"
+  ],
+  "access": "mixed",
+  "about": "Official Azerbaijani directory of state archives and electronic archive services.",
+  "about_ru": "Официальный портал Национального архивного управления Азербайджана со сведениями о государственных архивах и электронных услугах.",
+  "how": "Start under Elektron arxiv sistemi. Identify the custodian for the place and period, then record the fond, inventory and file. Check image availability per file.",
+  "how_ru": "Откройте раздел «Elektron arxiv sistemi». Уточните архив по месту и периоду, выпишите фонд, опись и дело. Доступ к изображениям проверяйте для конкретного дела."
+ },
+ {
   "id": "kazakhstan_archives",
   "name": "Central State Archive of Kazakhstan",
   "url": "https://www.cga.kz",
@@ -3740,7 +3784,8 @@
   "about": "Biomedical bibliographic search, useful for historical physicians and authors; full texts are not always included.",
   "about_ru": "Библиографический поиск медицинских публикаций, полезный для исторических врачей и авторов; полные тексты есть не всегда.",
   "how": "Disambiguate authors by dates, institution and coauthors. A namesake publication does not establish kinship.",
-  "how_ru": "Различайте авторов по датам, учреждению и соавторам. Публикация однофамильца не устанавливает родство."
+  "how_ru": "Различайте авторов по датам, учреждению и соавторам. Публикация однофамильца не устанавливает родство.",
+  "search": "https://pubmed.ncbi.nlm.nih.gov/?term={q}"
  },
  {
   "id": "cyberleninka",

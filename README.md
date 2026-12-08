@@ -13,7 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An [MCP](https://modelcontextprotocol.io) server that turns Claude, ChatGPT, Cursor or any MCP-capable assistant into a
-careful genealogist. It knows **where** the records of your ancestors are (185 archives and databases across Russia and
+careful genealogist. It knows **where** the records of your ancestors are (187 archives and databases across Russia and
 the former USSR, Europe, the British Isles, the USA and Latin America), **how** to search them (name variants,
 transliterations, old spelling, the Julian calendar), and **when a find really is your person** — so the assistant gives
 you working links and a plan instead of confident guesses.
@@ -27,7 +27,7 @@ repression files, emigration records — and every trap we fell into along the w
 
 ## At a glance
 
-- **185 archives and databases in 55 countries**, each with what it holds and *how to search it well* — and which
+- **187 archives and databases in 55 countries**, each with what it holds and *how to search it well* — and which
   archive holds the records of a historical province today (borders moved; the answer is often not the obvious one).
 - **31 tools** for the real work of a genealogist: name variants and 9 transliteration systems, Daitch–Mokotoff,
   Julian, Hebrew and French Republican calendars, dates by church feasts, Church Slavonic numerals, kinship in three
@@ -41,7 +41,7 @@ repression files, emigration records — and every trap we fell into along the w
 - **Honest by design.** A namesake is not a relative: a find is linked only with two independent facts beyond the name.
 - **Private.** Runs on your computer; goes online only for a search you ask for, and only to that one site.
 - **Any assistant:** Claude Desktop (one-click install), Claude Code, ChatGPT, Cursor, VS Code, Windsurf, Cline.
-- Guides in English, Russian and Ukrainian, the main ones also in Spanish, Portuguese, Polish and German.
+- Guides in English, Russian and Ukrainian, the main ones also in Spanish, Portuguese, Polish and German. Parish registers and revision lists are also available in Belarusian.
 
 ## Quick start
 
@@ -111,7 +111,7 @@ your program (Family Historian and webtrees work on GEDCOM directly). Files not 
 
 | Without it | With genealogy-mcp |
 |---|---|
-| The assistant names two or three famous websites | 185 sources chosen by country, years and kind of record, each with "how to search it well" |
+| The assistant names two or three famous websites | 187 sources chosen by country, years and kind of record, each with "how to search it well" |
 | Searches one spelling | Spelling variants, pre-1918 orthography, male/female forms, 9 transliteration systems, given-name equivalents (Иван = Іоаннъ = Jan = Johann = Juan) |
 | Invented or broken URLs | Ready search links built from tested URL templates; a weekly job checks every site |
 | "This is probably your ancestor" | An explicit evidence rule: a namesake is not a relative |
@@ -156,7 +156,7 @@ Everything runs on your computer. The server goes online only when the assistant
   USGenWeb, Library and Archives Canada, BAnQ (Quebec), Pier 21.
 - **Australia and New Zealand:** Trove, National Archives of Australia, Papers Past, New Zealand BDM.
 
-Record guides in English, Russian and Ukrainian, the main ones also in Spanish, Portuguese, Polish and German.
+Record guides in English, Russian and Ukrainian, the main ones also in Spanish, Portuguese, Polish and German. Parish registers and revision lists are also available in Belarusian.
 
 ## Install
 
@@ -216,7 +216,7 @@ per project. Leads have a next step; source checks distinguish no hits from an i
 site. Custom archive folders without `site.json` are readable without converting or
 changing them. See [workflow, policy and source checks](docs/research-workflow.md).
 
-The 185 catalogue entries are recommendations, not 185 live connectors. Six services
+The 187 catalogue entries are recommendations, not 187 live connectors. Six services
 support `search_online`; Wikidata supplies place history. Other sources need a browser
 or documents supplied by the user. Gallica page search and event evidence are described in
 [books and event citations](docs/books-and-event-evidence.md).

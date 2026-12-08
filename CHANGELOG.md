@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2
+
+- Added official archive routes for Armenia and Azerbaijan, a PubMed search link for researching historical physicians, and Belarusian guides to parish registers and revision lists.
+
 ## 0.8.1
 
 - Search the source catalogue by `forums` or `scans`. Six new entries cover CompGen, the JewishGen Discussion Group, e-rara, Kostroma diocesan periodicals, Tula reference books and the 1906 Caucasus Calendar.

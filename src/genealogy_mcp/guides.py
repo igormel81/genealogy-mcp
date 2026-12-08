@@ -369,7 +369,7 @@ GLOSSARY = {   # term → (English explanation, Russian explanation)
 }
 
 
-LANGS = ("en", "ru", "uk", "es", "pt", "pl", "de")
+LANGS = ("en", "ru", "uk", "es", "pt", "pl", "de", "be")
 
 
 def _extra(lang):
