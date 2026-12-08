@@ -98,7 +98,7 @@ def find_sources(
     lang: Lang = "en",
     limit: int = 25,
 ) -> dict[str, Any]:
-    """Find genealogy databases and archives for a country (or region), period and kind of records — 179 sources across
+    """Find genealogy databases and archives for a country (or region), period and kind of records — 185 sources across
     Russia and the former USSR, the Caucasus and Central Asia, Eastern, Western and Northern Europe, Germany, the British
     Isles, the Americas, Australia and New Zealand,
     each with what it holds and how to search it well."""
@@ -704,6 +704,11 @@ def _doc(name):
     note = ("> From the open-source family archive engine https://github.com/igormel81/gene_archive — "
             "`S##` and `gene …` commands refer to it; the method works with any tree program.\n\n")
     return note + text
+
+
+@server.resource("genealogy://about", mime_type="text/markdown", description="About genealogy-mcp in 20 languages")
+def about_resource() -> str:
+    return _res.files("genealogy_mcp").joinpath("data/docs/about.md").read_text(encoding="utf-8")
 
 
 @server.resource("genealogy://sources", mime_type="application/json", description="The full catalogue of genealogy sources")

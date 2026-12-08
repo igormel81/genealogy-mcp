@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+- Search the source catalogue by `forums` or `scans`. Six new entries cover CompGen, the JewishGen Discussion Group, e-rara, Kostroma diocesan periodicals, Tula reference books and the 1906 Caucasus Calendar.
+- Read the project description in 20 languages from the README or the bundled MCP resource `genealogy://about`.
+
 ## 0.8.0
 
 - Trace recorded ancestors or descendants with `project_relatives` in a GEDCOM file, named project or gene-archive site. Results give the generation, preceding person and family ID for each step and flag truncation. Cycles and repeated ancestors produce no duplicates.

@@ -6,6 +6,8 @@ from importlib import resources
 from urllib.parse import quote
 
 RECORD_KINDS = {
+    "forums": ("genealogy discussion forums", "генеалогические форумы"),
+    "scans": ("collections with document or printed page images", "коллекции со сканами документов и печатных страниц"),
     "church": ("parish registers: baptisms, marriages, burials", "метрические книги: крещения, браки, погребения"),
     "vital": ("civil registration: births, marriages, deaths", "гражданская регистрация: рождения, браки, смерти"),
     "census": ("censuses and population lists", "переписи и списки населения"),

@@ -109,7 +109,7 @@ add("rusarchives_guides", "Guides to the fonds of Russian archives", "https://gu
     "В каком архиве и фонде лежат книги нужной церкви, волости, учреждения.",
     "A fonds number is not a file number: inventories are often only in the reading room or on the archive's own site.",
     "Номер фонда — ещё не номер дела: описи часто только в читальном зале или на сайте самого архива.")
-add("vgd", "VGD forum (All-Russian Family Tree)", "https://forum.vgd.ru", "RU UA BY", (1700, 2000), "trees catalogs", "free",
+add("vgd", "VGD forum (All-Russian Family Tree)", "https://forum.vgd.ru", "RU UA BY", (1700, 2000), "trees catalogs forums", "free",
     "The largest Russian-language genealogy forum: threads per district and village, archive fonds numbers, news of digitisation.",
     "Крупнейший русскоязычный генеалогический форум: ветки по уездам и сёлам, номера фондов, новости оцифровки.",
     "Find the thread of your district: people post what survives and where. Treat posts as leads and check the documents.",
@@ -932,7 +932,41 @@ add('familyspace', 'FamilySpace — genealogy community and trees', 'https://fam
     'Use public material only as leads; account requirements or an unavailable site must be logged separately from no matches.',
     'Публичные материалы используйте только как наводки; требование входа и недоступность записывайте отдельно от отсутствия находок.')
 
+# Public discussions and editions with identifiable pages or issues.
+add('compgen_forum', 'CompGen — Ahnenforschung.org', 'https://forum.genealogy.net/', 'DE', None, 'forums', 'free',
+    'Regional discussion boards on German genealogy, place names and documents.',
+    'Немецкоязычные региональные форумы о родословных, названиях мест и документах.',
+    'Search the historical place name in the regional board. Follow references to the original register.',
+    'Ищите историческое название места в региональном разделе. Найденный шифр проверьте по книге.')
+add('jewishgen_discussion', 'JewishGen Discussion Group', 'https://groups.jewishgen.org/g/main', '*', None, 'forums', 'free_account',
+    'Searchable archive of discussions about Jewish family history.',
+    'Архив обсуждений по истории еврейских семей.',
+    'Try alternate town names and surname spellings. Cite the message as a lead and check the archive it mentions.',
+    'Проверьте варианты названия местечка и написания фамилии. Сохраните ссылку на сообщение и проверьте упомянутый документ.')
+add('e_rara', 'e-rara — digitised Swiss library holdings', 'https://www.e-rara.ch/', 'CH', (1401, 2000), 'books scans', 'free',
+    'Digitised printed works from Swiss libraries, with bibliographic and full-text search.',
+    'Оцифрованные печатные издания швейцарских библиотек с поиском по каталогу и тексту.',
+    'Search the title or place, then inspect the page. OCR coverage varies by date and typeface.',
+    'Начните с заглавия или места и откройте страницу. Охват распознавания зависит от года и шрифта.')
+add('kostroma_diocesan_press', 'Kostroma diocesan gazette', 'https://bibl-kostroma.ru/периодические-издания', 'RU', (1885, 1917), 'newspapers clergy scans', 'free',
+    'Kostroma Diocesan Gazette, with electronic issues and annual contents indexes.',
+    '«Костромские епархиальные ведомости» с электронными выпусками и годовыми указателями содержания.',
+    'Look up the parish or appointment in the annual index. Record the issue, official or unofficial section, and page.',
+    'Найдите приход или назначение по годовому указателю. Выпишите номер, отдел журнала и печатную страницу.')
+add('tula_commemorative_books', 'Commemorative books of Tula Governorate', 'https://archive.org/details/CommemorativeBooksTulaGubernia', 'RU', None, 'books directories scans', 'free',
+    'Collection of digitised provincial reference books for Tula Governorate.',
+    'Собрание памятных книжек Тульской губернии.',
+    'Choose the volume for the required year. Record the volume title and printed page alongside the image link.',
+    'Выберите том за нужный год. Сохраните заглавие, печатную страницу и ссылку на изображение.')
+add('caucasus_calendar_1906', 'Caucasus Calendar for 1906', 'https://archive.org/details/kavkazskijkalendarna1906god79', 'GE AM AZ RU', (1906, 1906), 'books directories scans', 'free',
+    'Digitised 1906 edition of the Caucasus Calendar, a regional directory.',
+    '«Кавказский календарь» на 1906 год — оцифрованный выпуск регионального справочника.',
+    'Browse the administrative division and institution. Cite the printed page and verify the spelling in the scan.',
+    'Найдите губернию и учреждение. Проверьте написание фамилии на скане и выпишите печатную страницу.')
+
 for entry in S:
+    if entry['id'] in {'familysearch_catalog', 'matricula', 'szukajwarchiwach', 'gallica'}:
+        entry['records'].append('scans')
     if entry['id'] == 'khmelnytsky_archive':
         entry['availability_note'] = '2026-10-21: the former PDF URL /pdf/mbv8-b1.pdf returned a hosting suspension page. Recheck the official archive directory; this is not a completed record search.'
         entry['availability_note_ru'] = '21.10.2026: прежний PDF /pdf/mbv8-b1.pdf вернул заглушку хостинга. Перепроверьте адрес в официальном справочнике архивов; это не выполненный поиск документов.'

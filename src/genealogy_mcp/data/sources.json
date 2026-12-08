@@ -42,7 +42,8 @@
    "revision",
    "confession",
    "census",
-   "catalogs"
+   "catalogs",
+   "scans"
   ],
   "access": "free_account",
   "about": "Millions of filmed register books not covered by the name index: parish registers, confession lists, revision lists.",
@@ -275,7 +276,8 @@
    1940
   ],
   "records": [
-   "church"
+   "church",
+   "scans"
   ],
   "access": "free",
   "about": "Catholic parish registers of Austria, Germany, Poland, Slovenia, Serbia and other dioceses, as images.",
@@ -383,7 +385,8 @@
   ],
   "records": [
    "trees",
-   "catalogs"
+   "catalogs",
+   "forums"
   ],
   "access": "free",
   "about": "The largest Russian-language genealogy forum: threads per district and village, archive fonds numbers, news of digitisation.",
@@ -1326,7 +1329,8 @@
    "church",
    "vital",
    "census",
-   "catalogs"
+   "catalogs",
+   "scans"
   ],
   "access": "free",
   "about": "Millions of scans from Polish state archives: parish and civil registers, population books.",
@@ -3526,7 +3530,8 @@
   "records": [
    "books",
    "newspapers",
-   "directories"
+   "directories",
+   "scans"
   ],
   "access": "free",
   "about": "BnF digital library of books, periodicals and other heritage collections.",
@@ -4028,5 +4033,138 @@
   "about_ru": "Пользовательский генеалогический сервис; доступность и видимость данных нужно проверять.",
   "how": "Use public material only as leads; account requirements or an unavailable site must be logged separately from no matches.",
   "how_ru": "Публичные материалы используйте только как наводки; требование входа и недоступность записывайте отдельно от отсутствия находок."
+ },
+ {
+  "id": "compgen_forum",
+  "name": "CompGen — Ahnenforschung.org",
+  "url": "https://forum.genealogy.net/",
+  "countries": [
+   "DE"
+  ],
+  "years": [
+   0,
+   9999
+  ],
+  "coverage_known": false,
+  "records": [
+   "forums"
+  ],
+  "access": "free",
+  "about": "Regional discussion boards on German genealogy, place names and documents.",
+  "about_ru": "Немецкоязычные региональные форумы о родословных, названиях мест и документах.",
+  "how": "Search the historical place name in the regional board. Follow references to the original register.",
+  "how_ru": "Ищите историческое название места в региональном разделе. Найденный шифр проверьте по книге."
+ },
+ {
+  "id": "jewishgen_discussion",
+  "name": "JewishGen Discussion Group",
+  "url": "https://groups.jewishgen.org/g/main",
+  "countries": [
+   "*"
+  ],
+  "years": [
+   0,
+   9999
+  ],
+  "coverage_known": false,
+  "records": [
+   "forums"
+  ],
+  "access": "free_account",
+  "about": "Searchable archive of discussions about Jewish family history.",
+  "about_ru": "Архив обсуждений по истории еврейских семей.",
+  "how": "Try alternate town names and surname spellings. Cite the message as a lead and check the archive it mentions.",
+  "how_ru": "Проверьте варианты названия местечка и написания фамилии. Сохраните ссылку на сообщение и проверьте упомянутый документ."
+ },
+ {
+  "id": "e_rara",
+  "name": "e-rara — digitised Swiss library holdings",
+  "url": "https://www.e-rara.ch/",
+  "countries": [
+   "CH"
+  ],
+  "years": [
+   1401,
+   2000
+  ],
+  "records": [
+   "books",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Digitised printed works from Swiss libraries, with bibliographic and full-text search.",
+  "about_ru": "Оцифрованные печатные издания швейцарских библиотек с поиском по каталогу и тексту.",
+  "how": "Search the title or place, then inspect the page. OCR coverage varies by date and typeface.",
+  "how_ru": "Начните с заглавия или места и откройте страницу. Охват распознавания зависит от года и шрифта."
+ },
+ {
+  "id": "kostroma_diocesan_press",
+  "name": "Kostroma diocesan gazette",
+  "url": "https://bibl-kostroma.ru/периодические-издания",
+  "countries": [
+   "RU"
+  ],
+  "years": [
+   1885,
+   1917
+  ],
+  "records": [
+   "newspapers",
+   "clergy",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Kostroma Diocesan Gazette, with electronic issues and annual contents indexes.",
+  "about_ru": "«Костромские епархиальные ведомости» с электронными выпусками и годовыми указателями содержания.",
+  "how": "Look up the parish or appointment in the annual index. Record the issue, official or unofficial section, and page.",
+  "how_ru": "Найдите приход или назначение по годовому указателю. Выпишите номер, отдел журнала и печатную страницу."
+ },
+ {
+  "id": "tula_commemorative_books",
+  "name": "Commemorative books of Tula Governorate",
+  "url": "https://archive.org/details/CommemorativeBooksTulaGubernia",
+  "countries": [
+   "RU"
+  ],
+  "years": [
+   0,
+   9999
+  ],
+  "coverage_known": false,
+  "records": [
+   "books",
+   "directories",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Collection of digitised provincial reference books for Tula Governorate.",
+  "about_ru": "Собрание памятных книжек Тульской губернии.",
+  "how": "Choose the volume for the required year. Record the volume title and printed page alongside the image link.",
+  "how_ru": "Выберите том за нужный год. Сохраните заглавие, печатную страницу и ссылку на изображение."
+ },
+ {
+  "id": "caucasus_calendar_1906",
+  "name": "Caucasus Calendar for 1906",
+  "url": "https://archive.org/details/kavkazskijkalendarna1906god79",
+  "countries": [
+   "GE",
+   "AM",
+   "AZ",
+   "RU"
+  ],
+  "years": [
+   1906,
+   1906
+  ],
+  "records": [
+   "books",
+   "directories",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Digitised 1906 edition of the Caucasus Calendar, a regional directory.",
+  "about_ru": "«Кавказский календарь» на 1906 год — оцифрованный выпуск регионального справочника.",
+  "how": "Browse the administrative division and institution. Cite the printed page and verify the spelling in the scan.",
+  "how_ru": "Найдите губернию и учреждение. Проверьте написание фамилии на скане и выпишите печатную страницу."
  }
 ]
