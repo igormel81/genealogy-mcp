@@ -669,8 +669,14 @@ add("usgenweb", "USGenWeb", "https://usgenweb.org", "US", (1620, 1950), "places 
 add("actapublica", "Acta Publica (Moravia, Czechia)", "https://www.actapublica.eu", "CZ", (1600, 1950), "church vital", "free_account",
     "Scanned parish and civil registers of the Moravian Land Archive in Brno and other Czech archives.",
     "Сканы приходских и гражданских книг Моравского земского архива в Брно и других архивов Чехии.",
-    "Czech registers are not indexed: find the parish (Farnost) of the village first, then browse by year; other regional archives run their own viewers.",
-    "Чешские книги не индексированы: найдите приход (farnost) деревни и листайте по годам; другие областные архивы имеют свои просмотрщики.")
+    "Czech registers are not indexed: find the parish (Farnost) of the village first, then browse by year; other regional archives run their own viewers. Mapa matrik (mapa_matrik) tells on which scan a year or village starts in many of these books.",
+    "Чешские книги не индексированы: найдите приход (farnost) деревни и листайте по годам; другие областные архивы имеют свои просмотрщики. Карта Mapa matrik (mapa_matrik) подсказывает, на каком скане во многих из этих книг начинается год или деревня.")
+add("mapa_matrik", "Mapa matrik — where a year starts in Czech registers", "https://ondrnovy.github.io/mapa-matrik/", "CZ", (1600, 1950),
+    "church census catalogs", "free",
+    "Community map of scanned Czech parish registers: for each book, the scan where a year, village, page or index letter starts (no names), linked to the archive's viewer. Covers the regional archives of Plzeň, Prague, Zámrsk, Třeboň, Litoměřice, Opava and Brno (Acta Publica) and the Prague City Archives; also censuses, chronicles and land books.",
+    "Общественная карта оцифрованных чешских метрических книг: для каждой книги — скан, где начинается год, деревня, страница или буква указателя (без имён), со ссылкой на просмотрщик архива. Охватывает областные архивы Пльзеня, Праги, Замрска, Тршебоня, Литомержице, Опавы и Брно (Acta Publica) и Архив города Праги; также переписи, хроники и поземельные книги.",
+    "Search by village and year: it lists the books that cover the village and the scan to open, so you do not browse from the first page. Estimates between two marked scans are linear, so check the scan. For AI assistants there is an MCP server at https://mapa-matrik-mcp.schranka.workers.dev/mcp (tool najdi_svazek: village, year, N/O/Z for births, marriages, deaths).",
+    "Ищите по деревне и году: карта покажет книги, которые охватывают деревню, и скан, который нужно открыть, чтобы не листать с первой страницы. Оценка между двумя отмеченными сканами линейная, поэтому проверьте скан. Для ИИ-ассистентов есть MCP-сервер https://mapa-matrik-mcp.schranka.workers.dev/mcp (инструмент najdi_svazek: деревня, год, N/O/Z — рождения, браки, смерти).")
 add("narc_fi", "National Archives of Finland — Astia", "https://astia.narc.fi/uusiastia", "FI", (1600, 1950), "church census", "free",
     "Astia provides access to digitised Finnish church books (communion books, births, marriages, deaths) and other records; it replaced the former Digital Archive.",
     "Astia: оцифрованные церковные книги Финляндии (причастные книги, рождения, браки, смерти) и другие документы; сервис заменил прежний Digital Archive.",
