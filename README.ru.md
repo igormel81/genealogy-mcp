@@ -9,6 +9,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/genealogy-mcp.svg)](https://pypi.org/project/genealogy-mcp/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.igormel81%2Fgenealogy--mcp-1f3b33)](https://registry.modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-igormel81-genealogy-mcp-41216e95/badge.svg)](https://www.tensorblock.co/mcp/servers/github-igormel81-genealogy-mcp-41216e95)
+
 
 [MCP](https://modelcontextprotocol.io)-сервер, который превращает Claude, ChatGPT, Cursor или любой ассистент с
 поддержкой MCP во внимательного генеалога. Он знает, **где** лежат записи о ваших предках (187 архивов и баз по России и
