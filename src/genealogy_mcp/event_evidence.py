@@ -1,7 +1,7 @@
 """Read-only event citation coverage, never a verdict that the cited claim is true."""
 import collections
 
-PERSON_EVENTS = ('birth', 'baptism', 'christening', 'death', 'burial', 'residence')
+from .events import entries, refs
 
 
 def report(data, root_person_id='', generations=4, limit=100):
@@ -32,28 +32,32 @@ def report(data, root_person_id='', generations=4, limit=100):
             todo.extend((parent, generation + 1) for parent in sorted(parents[pid]))
     rows = []
 
-    def refs_for(record):
-        refs = record.get('source_ids', []) or []
-        if not isinstance(refs, list):
-            raise ValueError('source_ids must be a list')
-        return list(dict.fromkeys(str(sid) for sid in refs))
-
     def add(record_id, event, value, person_ids, broad_refs):
-        refs = refs_for(value)
+        links = refs(value)
         linked, broken = [], []
-        for sid in refs:
+        for sid in links:
             source = sources.get(sid)
             if source is None:
                 broken.append(sid)
             else:
                 linked.append({'id': sid, 'title': source.get('title', ''),
-                               'locator': source.get('locator', ''), 'url': source.get('url', ''),
+                               'locator': source.get('locator', ''),
+                               'pages': value.get('pages', {}).get(sid, []), 'url': source.get('url', ''),
                                'transcription': str(source.get('scope') or '')[:2000],
                                'transcription_truncated': len(str(source.get('scope') or '')) > 2000,
-                               'needs_locator': not bool(source.get('locator')),
+                               'needs_locator': not bool(source.get('locator') or value.get('pages', {}).get(sid)),
                                'hidden': bool(source.get('hidden'))})
-        status = 'broken_reference' if broken else 'missing_reference' if not refs else 'needs_locator' if any(s['needs_locator'] for s in linked) else 'reference_present'
+        if broken:
+            status = 'broken_reference'
+        elif not links:
+            status = 'missing_reference'
+        elif any(s['needs_locator'] for s in linked):
+            status = 'needs_locator'
+        else:
+            status = 'reference_present'
         rows.append({'record_id': record_id, 'event': event, 'date': value.get('date'),
+                     'alternative': bool(value.get('alternative')),
+                     'inline_sources': value.get('inline_sources', []),
                      'place': value.get('place_as_recorded') or value.get('place'),
                      'person_ids': person_ids, 'generation': min(depth[pid] for pid in person_ids),
                      'status': status, 'citations': linked, 'broken_source_ids': broken,
@@ -67,18 +71,18 @@ def report(data, root_person_id='', generations=4, limit=100):
         p = people[pid]
         if p.get('placeholder'):
             continue
-        for key in PERSON_EVENTS:
-            value = p.get(key)
+        broad = list(dict.fromkeys(refs(p) + refs(p, 'identity_source_ids')))
+        for key, value in entries(p):
             if isinstance(value, dict) and any(value.get(k) for k in ('date', 'place', 'place_as_recorded', 'note')):
-                add(pid, key, value, [pid], refs_for(p))
+                add(pid, key, value, [pid], broad)
     for family in families:
         members = [pid for pid in family.get('partners', []) if pid in depth]
-        value = family.get('marriage')
-        if members and isinstance(value, dict) and any(value.get(k) for k in ('date', 'place', 'place_as_recorded', 'note')):
-            add(family['id'], 'marriage', value, members, refs_for(family))
+        for key, value in entries(family, family=True):
+            if members and any(value.get(k) for k in ('date', 'place', 'place_as_recorded', 'note')):
+                add(family['id'], key, value, members, refs(family))
     rank = {'broken_reference': 0, 'missing_reference': 1, 'needs_locator': 2, 'reference_present': 3}
     rows.sort(key=lambda row: (row['generation'], rank[row['status']], row['record_id'], row['event']))
     return {'root_person_id': root, 'generations': generations, 'people_considered': len(depth),
             'events': len(rows), 'counts': dict(collections.Counter(row['status'] for row in rows)),
             'items': rows[:limit], 'truncated': max(0, len(rows) - limit),
-            'note': 'Coverage only, not proof or confidence scoring. A person/family-level source does not automatically support an event. Event references do not establish which individual fields the original actually supports. Parentage evidence needs separate review; an event with no recorded date/place is not counted.'}
+            'note': 'Coverage only, not proof or confidence scoring. A person/family-level source does not automatically support an event. Event references do not establish which individual fields the original actually supports. Parentage evidence needs separate review; only events with a recorded date, place or note are counted.'}

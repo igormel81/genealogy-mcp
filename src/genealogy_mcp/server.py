@@ -8,7 +8,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, audit, books, calendars, coverage, dates, dna, estimate, event_evidence, evidence, guides, hypothesis, kinship, letters, names, numerals, online, places, plan, soundex, sources
+from . import __version__, audit, books, calendars, coverage, dates, dna, estimate, event_evidence, events, evidence, guides, hypothesis, kinship, letters, names, numerals, online, places, plan, soundex, sources
 from . import films as film_plan
 from . import project as proj
 
@@ -34,7 +34,8 @@ INSTRUCTIONS = """You help people research their family history. Work like a car
 5. A name is not a person: before linking a found record, run check_match — two independent facts beyond the name.
    A patronymic gives the father's name, not the father: weigh candidates with parent_hypothesis and keep the result
    as a lead or 'probably' until a record names him.
-6. Use project_evidence to check citations for each event; a general person source does not prove all their facts.
+6. Use project_timeline for repeated events and original dates, project_citations to trace a source back to records.
+   Use project_evidence to check citations for each event; a general person source does not prove all their facts.
    For Gallica books use search_online then search_book_pages, and inspect the linked scan, not just OCR.
    Cite the original (archive, fond, opis, delo, folio, or film and image), not an index; keep conflicting versions.
 7. Old dates: Julian calendar in Russia until 1918 (convert_calendar), dates by church feasts (feast_date), letters as
@@ -623,6 +624,24 @@ def project_relatives(project: str, person_id: str, direction: Literal["ancestor
 
 
 @server.tool(annotations=RO)
+def project_timeline(project: str, person_id: str, offset: Annotated[int, Field(ge=0)] = 0,
+                     limit: Annotated[int, Field(ge=1, le=200)] = 50) -> dict[str, Any]:
+    """Read one person's life timeline, including partner events, repeated GEDCOM events and citation pages.
+    Pass a local .ged path, archive folder or project name and the exact person ID from project_view.
+    Follow next_offset until null. Keep alternate dates and inspect the originals before drawing conclusions."""
+    return _safe(lambda: events.query(events.load(project), person_id=person_id, offset=offset, limit=limit))
+
+
+@server.tool(annotations=RO)
+def project_citations(project: str, source_id: str, offset: Annotated[int, Field(ge=0)] = 0,
+                      limit: Annotated[int, Field(ge=1, le=200)] = 50) -> dict[str, Any]:
+    """Find people, families and events explicitly citing a local source ID, including broken references.
+    Use before revising a source. Distinguishes record links from event citations. Does not search free text.
+    Pass a .ged path, archive folder or project name. Follow next_offset until null."""
+    return _safe(lambda: events.query(events.load(project), source_id=source_id, offset=offset, limit=limit))
+
+
+@server.tool(annotations=RO)
 def project_evidence(project: str, root_person_id: str = "", generations: int = 4, limit: int = 100) -> dict[str, Any]:
     """Review source references for individual birth/death/burial/residence and marriage events, read-only.
     Uses the project root (or root_person_id), follows ancestors up to 10 generations and prioritizes closer ones.
@@ -630,7 +649,7 @@ def project_evidence(project: str, root_person_id: str = "", generations: int = 
     not prove every event; even a located citation still needs inspection. Does not verify parentage or change data.
     """
     def check():
-        return event_evidence.report(proj.load(project), root_person_id, generations, limit)
+        return event_evidence.report(events.load(project), root_person_id, generations, limit)
     return _safe(check)
 
 

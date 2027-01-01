@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "genealogy-mcp"
-version = "0.8.2"
-description = "Genealogy research toolkit for AI assistants (MCP server): 187 archives and databases (Russia and the former USSR, Europe, Latin America, US), where a province's records are kept today, live search, name variants and Daitch–Mokotoff, Julian/Hebrew/Republican calendars, church feasts, kinship and DNA, evidence checks, a research project that remembers, your own GEDCOM tree read and changed in place without losing anything, GEDCOM import/export."
+version = "0.9.0"
+description = "Genealogy MCP server for family history research. Trace GEDCOM events to sources, audit family trees and search digitized books and historical archives."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -29,6 +29,8 @@ site = ["gene-archive>=0.4.0"]
 
 [project.urls]
 Homepage = "https://github.com/igormel81/genealogy-mcp"
+"Research examples" = "https://github.com/igormel81/genealogy-mcp/blob/main/docs/field-notes.md"
+"Documentation" = "https://github.com/igormel81/genealogy-mcp#tools"
 Issues = "https://github.com/igormel81/genealogy-mcp/issues"
 "Family archive engine" = "https://github.com/igormel81/gene_archive"
 

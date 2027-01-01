@@ -1,4 +1,4 @@
-# genealogy-mcp — find your family history with any AI assistant
+# genealogy-mcp — MCP server for GEDCOM and family history research
 
 [Project description in 20 languages](https://github.com/igormel81/genealogy-mcp/blob/main/src/genealogy_mcp/data/docs/about.md) · MCP: `genealogy://about`
 
@@ -12,36 +12,17 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.igormel81%2Fgenealogy--mcp-1f3b33)](https://registry.modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An [MCP](https://modelcontextprotocol.io) server that turns Claude, ChatGPT, Cursor or any MCP-capable assistant into a
-careful genealogist. It knows **where** the records of your ancestors are (187 archives and databases across Russia and
-the former USSR, Europe, the British Isles, the USA and Latin America), **how** to search them (name variants,
-transliterations, old spelling, the Julian calendar), and **when a find really is your person** — so the assistant gives
-you working links and a plan instead of confident guesses.
+**Which record supports this date? What else changes if the record is wrong?** Open a GEDCOM tree with Claude, Cursor or another MCP client. Trace a life across places and generations, see each event’s cited pages and find other claims that depend on the same document.
 
-Built from years of real research for an open family archive powered by
-[gene_archive](https://github.com/igormel81/gene_archive): parish registers, revision lists, WWI and WWII databases,
-repression files, emigration records — and every trap we fell into along the way. The story behind it:
-[an article on Habr](https://habr.com/ru/articles/1094212/) (in Russian).
+[Download the fictional GEDCOM](https://raw.githubusercontent.com/igormel81/genealogy-mcp/main/docs/family.ged) and ask your assistant:
 
-![You ask your assistant; genealogy-mcp knows where to look, how to search, how to read old dates and whether a find is your person, and writes into your project, your own GEDCOM tree or your family site](https://raw.githubusercontent.com/igormel81/genealogy-mcp/main/docs/overview.svg)
+> “Read family.ged. Show both birth dates for Ana and the page behind each one. If the year in S1 is wrong, which other events should I check? Keep the file unchanged.”
 
-## At a glance
+- **Audit a family tree.** Explore a timeline, possible duplicates, conflicting dates and missing citations. Keep a log of open questions and pages already read.
+- **Find historical records.** Browse 187 catalogue entries with 57 country codes. Filter by place, period and record type. Six services support direct search. The catalogue also covers forums, scanned registers and digitized books.
+- **Read the evidence.** Try surname variants, historical spellings, calendar conversion, DNA and kinship estimates. [Explore all 34 tools](#tools).
 
-- **187 archives and databases in 55 countries**, each with what it holds and *how to search it well* — and which
-  archive holds the records of a historical province today (borders moved; the answer is often not the obvious one).
-- **31 tools** for the real work of a genealogist: name variants and 9 transliteration systems, Daitch–Mokotoff,
-  Julian, Hebrew and French Republican calendars, dates by church feasts, Church Slavonic numerals, kinship in three
-  languages, DNA, evidence checks, a tree audit, live search in open databases, archive request drafts.
-- **It works on your tree, not beside it.** Point it at the `.ged` file from MyHeritage, Ancestry, Gramps or RootsMagic
-  and it reads, searches and changes it in place — only the changed lines, everything else byte for byte, a copy kept,
-  every change shown first. Or at a [gene-archive](https://github.com/igormel81/gene_archive) family website: changes go
-  through the site's checks, logs and git history.
-- **It remembers.** Sources with full citations, open leads and every search — "nothing found" included — so nobody
-  searches the same place twice.
-- **Honest by design.** A namesake is not a relative: a find is linked only with two independent facts beyond the name.
-- **Private.** Runs on your computer; goes online only for a search you ask for, and only to that one site.
-- **Any assistant:** Claude Desktop (one-click install), Claude Code, ChatGPT, Cursor, VS Code, Windsurf, Cline.
-- Guides in English, Russian and Ukrainian, the main ones also in Spanish, Portuguese, Polish and German. Parish registers and revision lists are also available in Belarusian.
+**The family project has been growing since early September 2026.** See the [Melnikov family archive](https://igoruan.ru/gene/en/) and the [research behind it](https://github.com/igormel81/genealogy-mcp/blob/main/docs/field-notes.md#en), from a paid marriage record to a portrait found in a Paris auction catalogue. [Build your own family website](https://github.com/igormel81/gene_archive).
 
 ## Quick start
 
@@ -128,7 +109,7 @@ Most genealogy MCP servers connect the assistant to one service or one file. gen
 method around them — where to look, how to search, how to read and weigh what it finds — and works on your own tree
 file too. It runs happily next to a server for a service you use, such as a FamilySearch client.
 
-Everything runs on your computer. The server goes online only when the assistant runs a live search
+Project tools read files locally. Your AI client receives the results. The server goes online only when the assistant runs a live search
 (`search_online`, `search_book_pages`, `place_history`), and then sends that query to that one site.
 
 ## Coverage
@@ -247,6 +228,8 @@ or documents supplied by the user. Gallica page search and event evidence are de
 | `project_view`, `project_save`, `project_log`, `project_transfer` | The research project between conversations: people, families, sources, leads, the search log, GEDCOM import/export — or a gene-archive site folder, written through its checks and logs, or your own `.ged` file, changed in place |
 | `search_book_pages` | OCR excerpts within a Gallica book, scan sequence numbers and stable page links |
 | `project_relatives` | Trace ancestors or descendants by person ID, with generation and family ID for each step |
+| `project_timeline` | Life timeline with partner events, alternate dates and citation pages |
+| `project_citations` | Find people, families and events that cite a source ID |
 | `project_evidence` | Event-by-event citation coverage, broken references and missing locators, prioritized by generation |
 | `project_policy` | Policy for this project: active-question limit, archive drafts, living-person research and owner tasks |
 | `project_coverage` | What has been read: parish → year → part → film and frames → complete / partial up to No. … / not found; what is still unread for these villages and years |
