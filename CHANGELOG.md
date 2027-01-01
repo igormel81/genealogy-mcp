@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Trace a person's life with `project_timeline` and follow a source back to individual events and records with `project_citations`. Both tools are local, read-only and paginated.
+- Review repeated GEDCOM events, page citations, alternate dates and residence histories with `project_evidence`.
+- [Field notes from the Melnikov family archive](https://github.com/igormel81/genealogy-mcp/blob/main/docs/field-notes.md) · [Примеры на 20 языках](https://github.com/igormel81/genealogy-mcp/blob/main/src/genealogy_mcp/data/docs/about.md).
+
 ## 0.8.2
 
 - Added official archive routes for Armenia and Azerbaijan, a PubMed search link for researching historical physicians, and Belarusian guides to parish registers and revision lists.

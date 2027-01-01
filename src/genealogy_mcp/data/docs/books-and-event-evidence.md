@@ -65,14 +65,15 @@ each person once, and returns at most 1,000 event rows. With no root configured 
 considers all people. Closer generations are listed first, then broken/missing references.
 
 It reviews recorded births, baptisms/christenings, deaths, burials, residence and marriages.
-Only events with a date, place or event note are counted. Separate list-shaped residence
-histories and custom event types are not interpreted by this version. Every event needs
+Only events with a date, place or event note are counted. The report includes residence histories, alternate dates,
+repeated GEDCOM entries and partner events. A PAGE belongs to its own citation.
+Inline GEDCOM source descriptions are returned separately from source pointers. Every event needs
 its own `source_ids`; a person's/family's general source list is shown for context but
 does not automatically cover that event.
 
 Statuses:
 
-- `missing_reference`: no reference attached to that event;
+- `missing_reference`: no structured source ID attached to that event;
 - `broken_reference`: a referenced source ID is absent from the source register;
 - `needs_locator`: sources exist but at least one lacks a locator (a URL alone does not
   identify a particular archival file, folio, edition and page);
@@ -86,3 +87,13 @@ A hidden source remains hidden in the site's publication flow; this local report
 still display it to the owner and must not be copied to public output without review.
 No parentage is declared proved from a marriage/birth citation. Field-level assertion
 provenance, contradiction resolution, OCR and automatic tree merging remain separate work.
+
+
+## Trace a date back to a page
+
+With a local project, a gene-archive folder or a GEDCOM file, run these read-only queries:
+
+- `project_timeline(project="family.ged", person_id="I1")` lists individual events and events for couples where I1 is a partner. The first date boundary determines the order. The original date string stays visible. Undated rows follow the dated rows.
+- `project_citations(project="family.ged", source_id="S1")` finds direct links in person and family records and their supported events, including links to a missing source. The response distinguishes record and event scope. Mentions in prose are outside the search.
+
+Both tools return up to 50 entries by default. Pass the returned `next_offset` as `offset` until null. The page size `limit` ranges from 1 to 200. Event notes are limited to 500 characters. Consult the original file for custom GEDCOM tags. These views read the original GEDCOM directly. The editable projection and JSON imports may represent fewer events.

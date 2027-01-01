@@ -1,20 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.igormel81/genealogy-mcp",
-  "title": "Genealogy research toolkit",
-  "description": "Family history: 187 sources, book search, calendars, kinship, event evidence and research projects",
+  "title": "Genealogy MCP · GEDCOM and family history",
+  "description": "Trace GEDCOM timelines and citations, audit family trees and explore 187 genealogy sources.",
   "websiteUrl": "https://github.com/igormel81/genealogy-mcp",
   "repository": {
     "url": "https://github.com/igormel81/genealogy-mcp",
     "source": "github"
   },
-  "version": "0.8.2",
+  "version": "0.9.0",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "genealogy-mcp",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

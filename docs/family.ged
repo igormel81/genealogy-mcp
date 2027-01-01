@@ -1,0 +1,59 @@
+0 HEAD
+1 SOUR Fictional register
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Ana /Vale/
+1 SOUR @S1@
+2 PAGE Index, V
+1 BIRT
+2 DATE 11 NOV 1900
+2 PLAC Porto
+2 SOUR @S1@
+3 PAGE Folio 12
+4 CONC v
+2 SOUR @S1@
+3 PAGE Folio 13
+1 BIRT
+2 DATE 3 APR 1900
+2 PLAC Braga
+2 SOUR @S1@
+3 PAGE Folio 4
+1 CHR
+2 DATE 5 APR 1900
+2 SOUR @S2@
+1 RESI
+2 PLAC Lisbon
+2 SOUR Family letter
+3 CONT Undated
+1 OCCU Weaver
+2 DATE FROM 1919 TO 1922
+2 NOTE S1 mentioned only in prose
+1 DEAT
+2 DATE ABT 1980
+2 SOUR @S9@
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Leo /Reed/
+1 BIRT
+2 DATE 1898
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Alma /Reed/
+1 FAMC @F1@
+0 @F1@ FAM
+1 WIFE @I1@
+1 HUSB @I2@
+1 CHIL @I3@
+1 MARR
+2 DATE 1921
+2 SOUR @S1@
+3 PAGE Marriages, 21
+1 DIV
+2 DATE 1934
+0 @S1@ SOUR
+1 TITL Register
+0 @S2@ SOUR
+1 TITL Church register
+0 TRLR

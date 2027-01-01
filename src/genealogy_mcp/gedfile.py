@@ -439,9 +439,17 @@ class GedFile:
 LOG_KEYS = ("title", "root_person_id", "research_leads", "research_log", "corrections", "coverage", "policy", "research_resources")
 
 
-def load(path):
+def load(path, *, include_events=False):
     g = GedFile(path)
     data = g.project()
+    if include_events:
+        from .events import ged_events, ged_pages
+        for key, tag in (("people", "INDI"), ("families", "FAM")):
+            records = g.records(tag)
+            for record in data[key]:
+                node = records[record["id"]]
+                record["_read_events"] = list(ged_events(g, node))
+                record["_pages"] = ged_pages(node)
     side = sidecar(g.path)
     extra = json.loads(side.read_text(encoding="utf-8")) if side.exists() else {}
     data.update({"title": extra.get("title") or g.path.stem, "created": extra.get("created", ""),
